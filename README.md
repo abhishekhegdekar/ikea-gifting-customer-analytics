@@ -1,32 +1,21 @@
-# IKEA Gifting – Customer Analytics \& RFM Segmentation
+# IKEA Gifting – Customer Analytics & RFM Segmentation
 
 An end-to-end customer analytics project for **IKEA Gifting**, a UK-based online gift-ware and home-decor retailer. It is a portfolio case study built on real transaction data. The goal is to find the customers who drive the most revenue, spot the ones drifting toward churn, and give the Marketing and CRM teams a clear, segment-by-segment action plan.
 
 **Tools:** SQL Server (T-SQL) · Power BI · Excel
 
-\---
+## Dashboard preview
 
-\## Dashboard preview
+### Home
+![Home page](images/home.png)
 
+### Overview
+![Overview page](images/overview.png)
 
+### RFM Analysis
+![RFM analysis page](images/rfm.png)
 
-\### Home
-
-!\[Home page](images/home.png)
-
-
-
-\### Overview
-
-!\[Overview page](images/overview.png)
-
-
-
-\### RFM Analysis
-
-!\[RFM analysis page](images/rfm.png)
-
-
+---
 
 ## Business problem
 
@@ -42,10 +31,10 @@ Leadership had no structured view of which customers matter most or which ones a
 
 [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii), UCI Machine Learning Repository: **1,067,371 transactions** from Dec 2009 to Dec 2011, covering invoices, products, quantities, unit prices, customer IDs and countries.
 
-|File|Period|Rows|
-|-|-|-|
-|`data/raw/online\_retail\_II\_2009\_2010.csv`|Dec 2009 – Dec 2010|525,461|
-|`data/raw/online\_retail\_II\_2010\_2011.csv`|Dec 2010 – Dec 2011|541,910|
+| File | Period | Rows |
+|---|---|---|
+| `data/raw/online_retail_II_2009_2010.csv` | Dec 2009 – Dec 2010 | 525,461 |
+| `data/raw/online_retail_II_2010_2011.csv` | Dec 2010 – Dec 2011 | 541,910 |
 
 A backup copy of the raw data is kept in this repo in case the source becomes unavailable, as the BRD requires.
 
@@ -56,43 +45,43 @@ Raw CSVs ──► SQL Server: combine, type-convert, quality-check, deduplicate
         ──► RFM scoring + 90-day churn flag ──► Power BI dashboard (Home · Overview · RFM)
 ```
 
-### 1\. Data preparation (SQL Server)
+### 1. Data preparation (SQL Server)
 
-|Script|What it does|
-|-|-|
-|[`01\_create\_database.sql`](sql/01_create_database.sql)|Creates the `EccommerceCustomerAnalytics` database|
-|[`02\_check\_row\_counts.sql`](sql/02_check_row_counts.sql)|Confirms both yearly tables imported completely|
-|[`03\_combine\_years\_and\_convert\_types.sql`](sql/03_combine_years_and_convert_types.sql)|Unions both years into `RetailCombined`, safely converting dates (two formats via `TRY\_CONVERT` + `COALESCE`) and prices|
-|[`04\_validate\_conversion.sql`](sql/04_validate_conversion.sql)|Counts rows where date or price conversion failed|
-|[`05\_data\_quality\_checks.sql`](sql/05_data_quality_checks.sql)|Profiles missing customer IDs, zero/negative quantities (returns), missing descriptions and exact duplicates|
-|[`06\_deduplicate\_and\_create\_clean\_table.sql`](sql/06_deduplicate_and_create_clean_table.sql)|Removes exact duplicates with `ROW\_NUMBER()` and writes `RetailCleaned`|
-|[`07\_export\_clean\_table.sql`](sql/07_export_clean_table.sql)|Exports the cleaned table for analysis|
+| Script | What it does |
+|---|---|
+| [`01_create_database.sql`](sql/01_create_database.sql) | Creates the `EccommerceCustomerAnalytics` database |
+| [`02_check_row_counts.sql`](sql/02_check_row_counts.sql) | Confirms both yearly tables imported completely |
+| [`03_combine_years_and_convert_types.sql`](sql/03_combine_years_and_convert_types.sql) | Unions both years into `RetailCombined`, safely converting dates (two formats via `TRY_CONVERT` + `COALESCE`) and prices |
+| [`04_validate_conversion.sql`](sql/04_validate_conversion.sql) | Counts rows where date or price conversion failed |
+| [`05_data_quality_checks.sql`](sql/05_data_quality_checks.sql) | Profiles missing customer IDs, zero/negative quantities (returns), missing descriptions and exact duplicates |
+| [`06_deduplicate_and_create_clean_table.sql`](sql/06_deduplicate_and_create_clean_table.sql) | Removes exact duplicates with `ROW_NUMBER()` and writes `RetailCleaned` |
+| [`07_export_clean_table.sql`](sql/07_export_clean_table.sql) | Exports the cleaned table for analysis |
 
-### 2\. RFM segmentation \& churn
+### 2. RFM segmentation & churn
 
-|Metric|Definition|
-|-|-|
-|**Recency**|Days since the customer's most recent purchase|
-|**Frequency**|Number of distinct invoices in the period|
-|**Monetary**|Total revenue from the customer in the period|
-|**Churn**|No purchase in the trailing **90 days**|
+| Metric | Definition |
+|---|---|
+| **Recency** | Days since the customer's most recent purchase |
+| **Frequency** | Number of distinct invoices in the period |
+| **Monetary** | Total revenue from the customer in the period |
+| **Churn** | No purchase in the trailing **90 days** |
 
-|Segment|Profile|
-|-|-|
-|Champions|Recent, frequent, high spend: the most valuable customers|
-|Loyal|Consistent buyers with moderate-to-high value|
-|At Risk|Previously valuable, but recency has dropped|
-|New|Recent first-time buyers|
-|Needs Attention|Moderate recency, low frequency|
-|Lost|No meaningful activity for an extended period|
+| Segment | Profile |
+|---|---|
+| Champions | Recent, frequent, high spend: the most valuable customers |
+| Loyal | Consistent buyers with moderate-to-high value |
+| At Risk | Previously valuable, but recency has dropped |
+| New | Recent first-time buyers |
+| Needs Attention | Moderate recency, low frequency |
+| Lost | No meaningful activity for an extended period |
 
-### 3\. Power BI dashboard
+### 3. Power BI dashboard
 
 [`dashboard/IKEA Gifting Dashboard.pbix`](dashboard/) has three pages:
 
-* **Home:** navigation page
-* **Overview:** revenue, orders, customers and trends by month and country
-* **RFM Analysis:** segment sizes, revenue share per segment and the churn-risk population
+- **Home:** navigation page
+- **Overview:** revenue, orders, customers and trends by month and country
+- **RFM Analysis:** segment sizes, revenue share per segment and the churn-risk population
 
 Open it in [Power BI Desktop](https://www.microsoft.com/power-platform/products/power-bi/desktop). The page background designs are in `dashboard/assets/`.
 
@@ -106,18 +95,17 @@ Open it in [Power BI Desktop](https://www.microsoft.com/power-platform/products/
 └── README.md
 ```
 
-> \*\*Not included:\*\* the cleaned export (`RetailCleaned.csv`, \~107 MB) and the dashboard data workbook (`EcommerceDashboardData.xlsx`, \~67 MB). Both are too large for GitHub and can be fully rebuilt by running the SQL scripts on the raw data.
+> **Not included:** the cleaned export (`RetailCleaned.csv`, ~107 MB) and the dashboard data workbook (`EcommerceDashboardData.xlsx`, ~67 MB). Both are too large for GitHub and can be fully rebuilt by running the SQL scripts on the raw data.
 
 ## How to reproduce
 
-1. Import the two CSVs from `data/raw/` into SQL Server as `dbo.\[Year 2009-2010]` and `dbo.\[Year 2010-2011]`.
+1. Import the two CSVs from `data/raw/` into SQL Server as `dbo.[Year 2009-2010]` and `dbo.[Year 2010-2011]`.
 2. Run the scripts in `sql/` in order (01 → 07).
 3. Open the `.pbix` in Power BI Desktop and point the data source at your cleaned table.
 
-## Scope \& assumptions
+## Scope & assumptions
 
-* Churn uses a fixed 90-day inactivity threshold, chosen for simplicity and interpretability rather than derived statistically.
-* Wholesale and individual retail buyers are not separated, because the data doesn't distinguish them.
-* Historical data only; promotions and seasonality drivers are not modelled.
-* Predictive churn modelling and product-level recommendations are out of scope.
-
+- Churn uses a fixed 90-day inactivity threshold, chosen for simplicity and interpretability rather than derived statistically.
+- Wholesale and individual retail buyers are not separated, because the data doesn't distinguish them.
+- Historical data only; promotions and seasonality drivers are not modelled.
+- Predictive churn modelling and product-level recommendations are out of scope.
