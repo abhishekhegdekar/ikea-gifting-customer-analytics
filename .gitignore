@@ -1,0 +1,21 @@
+# Large derived data (rebuild with the SQL scripts)
+RetailCleaned.csv
+EcommerceDashboardData.xlsx
+data/processed/
+
+# Power BI / Office temp files
+*.pbix.bak
+~$*
+.pbi/
+
+# Python / notebooks
+.venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Secrets and OS files
+.env
+.DS_Store
+Thumbs.db
+desktop.ini
