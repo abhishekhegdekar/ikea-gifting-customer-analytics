@@ -6,14 +6,11 @@ An end-to-end customer analytics project for **IKEA Gifting**, a UK-based online
 
 ## Dashboard preview
 
-### Home
-![Home page](images/home.png)
-
-### Overview
-![Overview page](images/overview.png)
+### Business Overview
+![Business Overview page](images/overview.png)
 
 ### RFM Analysis
-![RFM analysis page](images/rfm.png)
+![RFM Analysis page](images/rfm.png)
 
 ---
 
